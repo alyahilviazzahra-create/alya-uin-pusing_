@@ -1,0 +1,124 @@
+/* CSS ringkas untuk layout dan animasi */
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      background: #f0f0dc;
+
+      margin: 0; padding: 0;
+
+      display: flex; justify-content: center; align-items: center; min-height: 100vh; flex-direction: column;
+
+    }
+ .container.active {
+
+      display: block;
+
+    }
+
+    button {
+
+      margin: 10px 10px 0 0;
+
+      padding: 10px 20px;
+
+      border-radius: 5px;
+
+      border: none;
+
+      background: #2c88d9;
+
+      color: white;
+
+      font-size: 16px;
+
+      cursor: pointer;
+
+      transition: background 0.3s;
+
+    }
+button:hover {
+
+      background: #1e5ea8;
+
+    }
+
+    .board {
+
+      margin-top: 20px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      user-select: none;
+
+    }
+
+    .holes-left, .holes-right {
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      height: 280px;
+
+    }
+
+
+
+
+if(window.matchMedia("(orientation: portrait)").matches){
+
+        rotate.style.display = 'flex';
+
+        document.querySelectorAll('.container').forEach(c=>c.classList.remove('active'));
+
+      } else {
+
+        rotate.style.display = 'none';
+
+      }
+
+    }
+
+    check();
+
+    window.addEventListener('resize', check);
+
+  }
+
+  function showPage(id){
+
+    lastSeedIndicator.style.display = 'none';
+
+    document.querySelectorAll('.container').forEach(c=> c.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+
+    if(id==='game') {
+
+      if(!gameActive) startGame();
+
+    }
+
+  }
+
+  function startGame(){
+
+    board = [0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,0];
+
+    currentPlayer = 1;
+
+    gameActive = true;
+
+    animating = false;
+
+    turnMessage.textContent = "Giliran: Pemain " + currentPlayer;
+
+    notification.textContent = "";
+
+    finishMessage.textContent = "";

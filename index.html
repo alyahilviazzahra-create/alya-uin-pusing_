@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>alhamdulillah bisaaaa yaww</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="30">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Game Dakon - Pelestarian Tradisi Digital</title>
+
+  <style>
+
+    /* CSS ringkas untuk layout dan animasi */
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      background: #f0f0dc;
+
+      margin: 0; padding: 0;
+
+      display: flex; justify-content: center; align-items: center; min-height: 100vh; flex-direction: column;
+
+    }
+
+    .container {
+
+      background: white;
+
+      border-radius: 8px;
+
+      padding: 20px;
+
+      max-width: 600px; width: 95vw;
+
+      box-shadow: 2px 2px 10px #666;
+
+      display: none;
+
+    }
+
+    .container.active {
+
+      display: block;
+
+    }
+
+    button {
+
+      margin: 10px 10px 0 0;
+
+      padding: 10px 20px;
+
+      border-radius: 5px;
+
+      border: none;
+
+      background: #2c88d9;
+
+      color: white;
+
+      font-size: 16px;
+
+      cursor: pointer;
+
+      transition: background 0.3s;
+
+    }
+
+    button:hover {
+
+      background: #1e5ea8;
+
+    }
+
+    .board {
+
+      margin-top: 20px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      user-select: none;
+
+    }
+
+    .holes-left, .holes-right {
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      height: 280px;
+
+    }
+
+    .holes-top, .holes-bottom {
+
+      display: flex;
+
+      gap: 10px;
+
+      justify-content: center;
+
+      margin: 10px 0;
+
+    }
+
+    .hole {
+
+      background: #a0522d;
+
+      color: white;
+
+      font-weight: bold;
+
+      width: 40px; height: 40px;
+
+      border-radius: 50%;
+
+      cursor: pointer;
+
+      text-align: center;
+
+      line-height: 40px;
+
+      position: relative;
+
+      transition: background-color 0.4s ease;
+
+    }
+
+    .hole.lumbung {
+
+      width: 50px;
+
+      height: 90px;
+
+      line-height: 90px;
+
+      background: #6b3e16;
+
+    }
+
+    .hole.active {
+
+      background-color: #ffd93b;
+
+      animation: pulse 0.7s ease infinite alternate;
+
+    }
+
+    @keyframes pulse {
+
+      from { transform: scale(1);}
+
+      to { transform: scale(1.15);}
+
+    }
+
+    #last-seed-indicator {
+
+      position: absolute;
+
+      width: 14px;
+
+      height: 14px;
+
+      border-radius: 50%;
+
+      background-color: red;
+
+      pointer-events: none;
+
+      transition: all 0.4s ease;
+
+      z-index: 100;
+
+      display: none;
+
+    }
+
+    iframe {
+
+      width: 100%;
+
+      height: 315px;
+
+      margin-top: 10px;
+
+      border: none;
+
+      border-radius: 8px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+</div>
+
+<!-- Halaman Login -->
+
+<div id="login" class="container active">
+
+  <h1>Selamat Datang di D-PLAY
+  (Dakon Progressive Learning and Learning)</h1>
+
+  <button type="button" onclick="showPage('about')">Login</button>
+
+</div>
+
+<!-- Sekilas tentang Dakon -->
+
+<div id="about" class="container">
+
+  <h2>Sekilas tentang Dakon</h2>
+
+  <p>Dakon adalah permainan tradisional Indonesia yang menantang strategi dan konsentrasi. Berikut aturan utama singkat:</p>
+
+  <ul>
+
+    <li>Pemain menyebar biji dari lubang pilihannya sesuai arah giliran.</li>
+
+    <li>Biji terakhir jatuh di lubang kosong mengakhiri giliran kecuali ada aturan menembak berlaku.</li>
+
+    <li>Jika biji terakhir jatuh dekat lubang lawan yang ada isi, pemain dapat menembak dan mengambil biji lawan.</li>
+
+    <li>Pemenang adalah yang lumbungnya paling banyak terisi biji.</li>
+
+  </ul>
+
+  <p>Tonton video supaya kamu makin paham:</p>
+  
+<div id="video-container">
+
+  <!-- Paste iframe di sini -->
+
+  <iframe width="560" height="315" 
+
+    src="https://www.youtube-nocookie.com/embed/JJAxKqjJHcQ" 
+
+    title="Tutorial Dakon" 
+
+    frameborder="0" 
+
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+
+    allowfullscreen 
+
+    referrerpolicy="strict-origin-when-cross-origin">
+
+  </iframe>
+
+</div>
+
+  <button type="button" onclick="showPage('menu')">Paham dan Lanjut ke Menu</button>
+
+  <button type="button" onclick="showPage('login')">Kembali ke Login</button>
+
+</div>
+
+<!-- Menu Utama -->
+
+<div id="menu" class="container">
+
+  <h2>Menu Utama</h2>
+
+  <button type="button" onclick="startGame()">Main Berdua</button>
+
+  <button type="button" onclick="showPage('quiz')">Quiz Dakon</button>
+  
+<button type="button" onclick="showPage('sejarah')">Sejarah Dakon</button>
+
+
+  <button type="button" onclick="showPage('profile')">Profil Pembuat</button>
+  
+  <button type="button" onclick="showPage('login')">Logout</button>
+
+</div>
+<div id="sejarah" class="container">
+
+  <h2>Sejarah Dakon di Indonesia</h2>
+
+  <p>
+
+    Permainan dakon atau congklak adalah permainan tradisional yang sudah dikenal lama di Indonesia. Menurut sejarah, dakon dibuat oleh Ki Buyut Manggal dari Gunung Lawu yang dikenal sakti. Permainan ini awalnya dimainkan untuk melihat nasib dengan papan yang disebut Gus Gamplong. Dakon dibawa ke Istana Mangkunegaran dan menjadi hiburan para putri keraton. Congklak sendiri berasal dari permainan kuno Mancala yang sudah ada sejak 7.000 hingga 5.000 SM di Timur Tengah dan Afrika, lalu menyebar ke Asia, termasuk Indonesia. Di Indonesia, nama congklak populer di Jawa dan Sumatera, sedangkan di Sulawesi dikenal dengan Maggaleceng. Permainan ini menggunakan papan kayu berlubang dan biji kecil sebagai media bermain, serta mengandung nilai edukasi dan filosofi budaya yang dalam.
+
+  </p>
+
+  <button type="button" onclick="showPage('menu')">Kembali ke Menu</button>
+
+</div>
+
+
+  
+<!-- Halaman permainan -->
+
+<div id="game" class="container" aria-live="polite" aria-label="Papan Permainan Dakon">
+
+  <h2>Game Dakon</h2>
+
+  <div id="turn-message" aria-live="assertive">Giliran: Pemain 1</div>
+
+  <div id="notification" style="min-height: 30px; margin: 10px 0; color: #d9534f; font-weight: bold;"></div>
+
+  
+
+  <div class="board">
+
+    <div class="holes-left"><div class="hole lumbung" id="lumbung-left" data-index="0" aria-label="Lumbung Pemain 1">0</div></div>
+
+    <div>
+
+      <div class="holes-top" id="holes-top" aria-label="Lubang Pemain 2"></div>
+
+      <div class="holes-bottom" id="holes-bottom" aria-label="Lubang Pemain 1"></div>
+
+    </div>
+
+    <div class="holes-right"><div class="hole lumbung" id="lumbung-right" data-index="15" aria-label="Lumbung Pemain 2">0</div></div>
+
+  </div>
+
+  <button type="button" onclick="resetGame()">Reset Game</button>
+
+  <button type="button" onclick="showPage('menu')">Kembali ke Menu</button>
+
+</div>
+
+<!-- Halaman akhir -->
+
+<div id="end" class="container">
+
+  <h2>Permainan Selesai</h2>
+
+  <p id="finish-message"></p>
+
+  <button type="button" onclick="startGame()">Lanjut Main</button>
+
+  <button type="button" onclick="showPage('menu')">Kembali ke Menu</button>
+
+</div>
+
+<!-- Quiz -->
+
+<div id="quiz" class="container">
+
+  <h2>Quiz Dakon</h2>
+
+  <div>
+
+    <p>1. Apa yang terjadi saat biji terakhir jatuh ke lubang lawan?</p>
+
+    <button type="button" onclick="answerQuiz(1,'A')">A) Biji akan diambil pemain</button>
+
+    <button type="button" onclick="answerQuiz(1,'B')">B) Giliran selesai</button>
+
+    <button type="button" onclick="answerQuiz(1,'C')">C) Pemain bisa mengambil biji lawan</button>
+
+    <button type="button" onclick="answerQuiz(1,'D')">D) Pemain harus memberikan giliran kepada lawan</button>
+
+    <div id="feedback-1" style="color:red;"></div>
+
+    <p>2. Apa manfaat bermain dakon?</p>
+
+    <button type="button" onclick="answerQuiz(2,'A')">A) Meningkatkan kemampuan berhitung dan strategi</button>
+
+    <button type="button" onclick="answerQuiz(2,'B')">B) Meningkatkan kemampuan olahraga</button>
+
+    <button type="button" onclick="answerQuiz(2,'C')">C) Meningkatkan kemampuan membaca</button>
+
+    <button type="button" onclick="answerQuiz(2,'D')">D) Meningkatkan kemampuan menulis</button>
+
+    <div id="feedback-2" style="color:red;"></div>
+
+    <p>3. Berapa jumlah pemain dalam permainan Dakon?</p>
+
+    <button type="button" onclick="answerQuiz(3,'A')">A) 2 orang</button>
+
+    <button type="button" onclick="answerQuiz(3,'B')">B) 3 orang</button>
+
+    <button type="button" onclick="answerQuiz(3,'C')">C) 4 orang</button>
+
+    <button type="button" onclick="answerQuiz(3,'D')">D) 5 orang</button>
+
+    <div id="feedback-3" style="color:red;"></div>
+
+    <button type="button" onclick="showPage('menu')">Kembali ke Menu</button>
+
+  </div>
+
+</div>
+
+<!-- Profil Pembuat -->
+
+<div id="profile" class="container">
+
+  <h2>Profil Pembuat</h2>
+  
+  <p>Dibuat oleh Alya Hilvi Az Zahra.
+
+Seorang siswi MAN 1 Ngawi yang sekarang sedang menempuh Akselerasi 2 Tahun jurusan Sosial Humaniora. Ia gemar membaca, desain, bersepeda, dan suka membuat karya dari tangan kecilnya.</p>
+
+  <button type="button" onclick="showPage('menu')">Kembali ke Menu</button>
+
+</div>
+
+<div id="last-seed-indicator"></div>
+
+<script>
+
+  // Global variables
+
+  const holesTop = document.getElementById('holes-top');
+
+  const holesBottom = document.getElementById('holes-bottom');
+
+  const lumbungLeft = document.getElementById('lumbung-left');
+
+  const lumbungRight = document.getElementById('lumbung-right');
+
+  const turnMessage = document.getElementById('turn-message');
+
+  const notification = document.getElementById('notification');
+
+  const finishMessage = document.getElementById('finish-message');
+
+  const lastSeedIndicator = document.getElementById('last-seed-indicator');
+
+  let board, currentPlayer, gameActive, animating;
+
+  const correctAnswers = {1:'C', 2:'A', 3:'A'};
+
+  window.onload = () => {
+
+    setupResizeListener();
+
+    showPage('login');
+
+  };
+
+  // Orientation warning
+
+  function setupResizeListener(){
+
+    function check() {
+
+      const rotate = document.getElementById('rotate-warning');
+
+      if(window.matchMedia("(orientation: portrait)").matches){
+
+        rotate.style.display = 'flex';
+
+        document.querySelectorAll('.container').forEach(c=>c.classList.remove('active'));
+
+      } else {
+
+        rotate.style.display = 'none';
+
+      }
+
+    }
+
+    check();
+
+    window.addEventListener('resize', check);
+
+  }
+
+  function showPage(id){
+
+    lastSeedIndicator.style.display = 'none';
+
+    document.querySelectorAll('.container').forEach(c=> c.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+
+    if(id==='game') {
+
+      if(!gameActive) startGame();
+
+    }
+
+  }
+
+  function startGame(){
+
+    board = [0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,0];
+
+    currentPlayer = 1;
+
+    gameActive = true;
+
+    animating = false;
+
+    turnMessage.textContent = "Giliran: Pemain " + currentPlayer;
+
+    notification.textContent = "";
+
+    finishMessage.textContent = "";
+
+    renderBoard();
+
+  }
+
+  function renderBoard(){
+
+    holesTop.innerHTML = "";
+
+    holesBottom.innerHTML = "";
+
+    for(let i=14; i>=8; i--){
+
+      let h = createHole(i);
+
+      holesTop.appendChild(h);
+
+    }
+
+    for(let i=1; i<=7; i++){
+
+      let h = createHole(i);
+
+      holesBottom.appendChild(h);
+
+    }
+
+    lumbungLeft.textContent = board[0];
+
+    lumbungRight.textContent = board[15];
+
+  }
+
+  function createHole(i){
+
+    let hole = document.createElement("div");
+
+    hole.className = "hole";
+
+    hole.textContent = board[i];
+
+    hole.dataset.index = i;
+
+    hole.onclick = () => {
+
+      if(!gameActive || animating) return;
+
+      if(currentPlayer === 1 && i>=1 && i<=7 && board[i]>0) makeMove(i);
+
+      else if(currentPlayer === 2 && i>=8 && i<=14 && board[i]>0) makeMove(i);
+
+      else notification.textContent = "Pilih lubang milik giliran Anda dan jangan kosong!";
+
+    };
+
+    return hole;
+
+  }
+
+  async function makeMove(start){
+
+    animating = true;
+
+    let seeds = board[start];
+
+    board[start]=0;
+
+    renderBoard();
+
+    let pos = start;
+
+    let nextTurn = false;
+
+    function nextPos(curr){
+
+      if(currentPlayer ===1){
+
+        let next = curr +1;
+
+        if(next > 15) next = 0;
+
+        if(next === 15) next = 0; //skip lumbung lawan
+
+        return next;
+
+      } else {
+
+        let next = curr - 1;
+
+        if(next < 0) next = 15;
+
+        if(next===0) next=15;   //skip lumbung lawan
+
+        return next;
+
+      }
+
+    }
+
+    while(seeds>0){
+
+      pos=nextPos(pos);
+
+      board[pos]++;
+
+      seeds--;
+
+      renderBoard();
+
+      animateHole(pos);
+
+      await delay(400);
+
+    }
+
+    while(board[pos] > 1){
+
+      seeds = board[pos];
+
+      board[pos]=0;
+
+      renderBoard();
+
+      await delay(400);
+
+      pos = nextPos(pos);
+
+      while(seeds>0){
+
+        board[pos]++;
+
+        seeds--;
+
+        renderBoard();
+
+        animateHole(pos);
+
+        await delay(400);
+
+        pos=nextPos(pos);
+
+      }
+
+    }
+
+    // aturan menembak
+
+    if(board[pos] === 1 && isOwnHole(pos,currentPlayer)){
+
+      let opp = 15 - pos;
+
+      if(board[opp] >0){
+
+        let captured = board[opp]+1;
+
+        board[getLumbung(currentPlayer)] += captured;
+
+        board[opp] = 0;
+
+        board[pos] = 0;
+
+        notification.textContent = `Pemain ${currentPlayer} menembak dan mengumpulkan ${captured} biji!`;
+
+        renderBoard();
+
+        await delay(1200);
+
+      }
+
+    } else notification.textContent = "";
+
+    checkEnd();
+
+    if(!gameActive) return;
+
+    switchTurn();
+
+    animating = false;
+
+  }
+
+  function isOwnHole(pos, player){
+
+    return (player===1 && pos>=1 && pos<=7) || (player===2 && pos>=8 && pos<=14);
+
+  }
+
+  function getLumbung(player){
+
+    return player===1 ? 0 : 15;
+
+  }
+
+  function switchTurn(){
+
+    currentPlayer = currentPlayer === 1 ? 2 : 1;
+
+    turnMessage.textContent = "Giliran: Pemain " + currentPlayer;
+
+    notification.textContent = "";
+
+  }
+
+  function animateHole(pos){
+
+    const hole = document.querySelector(`[data-index="${pos}"]`);
+
+    if(!hole) return;
+
+    hole.classList.add('active');
+
+    lastSeedIndicator.style.display = 'block';
+
+    const rect= hole.getBoundingClientRect();
+
+    lastSeedIndicator.style.top = (rect.top + rect.height/2 -7) + 'px';
+
+    lastSeedIndicator.style.left = (rect.left + rect.width/2 -7) + 'px';
+
+    setTimeout(()=> hole.classList.remove('active'), 700);
+
+  }
+
+  function delay(ms){return new Promise(res => setTimeout(res, ms));}
+
+  function checkEnd(){
+
+    let sumP1 = 0;
+
+    let sumP2 = 0;
+
+    for(let i=1; i<=7; i++) sumP1 += board[i];
+
+    for(let i=8; i<=14; i++) sumP2 += board[i];
+
+    if(sumP1 === 0 || sumP2 === 0){
+
+      gameActive = false;
+
+      board[0] += sumP1;
+
+      board[15] += sumP2;
+
+      for(let i=1; i<=7; i++) board[i]=0;
+
+      for(let i=8; i<=14; i++) board[i]=0;
+
+      renderBoard();
+
+      let msg;
+
+      if(board[0]>board[15]) msg=`Pemain 1 menang: ${board[0]} - ${board[15]}`;
+
+      else if(board[15]>board[0]) msg=`Pemain 2 menang: ${board[15]} - ${board[0]}`;
+
+      else msg=`Permainan seri: ${board[0]} - ${board[15]}`;
+
+      finishMessage.textContent = msg;
+
+      showPage('end');
+
+    }
+
+  }
+
+  function resetGame(){
+
+    startGame();
+
+  }
+
+  // Quiz
+
+  function answerQuiz(q, choice){
+
+    const answers = {1:'C', 2:'A', 3:'A'};
+
+    const fb = document.getElementById(`feedback-${q}`);
+
+    if(choice === answers[q]){
+
+      fb.style.color = 'green';
+
+      fb.textContent = 'Jawaban benar!';
+
+    } else {
+
+      fb.style.color = 'red';
+
+      fb.textContent = 'Jawaban salah, coba lagi!';
+
+    }
+
+  }
+
+</script>
+ 
+  
+</section>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
